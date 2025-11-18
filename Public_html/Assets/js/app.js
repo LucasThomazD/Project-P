@@ -73,6 +73,17 @@ btn.addEventListener("click", () => {
     btn.textContent = next === "dark" ? "☀️" : "🌙";
 });
 
+// Seleciona o header
+const header = document.querySelector("header");
+
+// Detecta scroll
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 50) {       // se rolou mais de 50px
+        header.classList.add("shrink");
+    } else {
+        header.classList.remove("shrink");
+    }
+});
 
 // Carregar HOME ao abrir
 loadPage("home");

@@ -9,16 +9,71 @@
 
     <header>
         <nav>
-            <button class="nav-btn" data-section="home">Início</button>
-            <button class="nav-btn" data-section="cursos">Cursos</button>
-            <button class="nav-btn" data-section="proficiencias">Proeficiências</button>
-            <button class="nav-btn" data-section="projetos">Projetos</button>
-            <button class="nav-btn" id="theme-toggle">🌙</button>
+            <button class="nav-btn hover-pop" data-section="home">Início</button>
+            <button class="nav-btn hover-pop" data-section="cursos">Cursos</button>
+            <button class="nav-btn hover-pop" data-section="proficiencias">Proeficiências</button>
+            <button class="nav-btn hover-pop" data-section="projetos">Projetos</button>
+            <button class="nav-btn hover-pop" id="theme-toggle">🌙</button>
         </nav>
     </header>
 
     <main id="app"></main>
 
     <script src="assets/js/app.js"></script>
+</body>
+<div class="carrossel">
+    <div class="container" id="container">
+      <!-- Imagens posicionadas em círculo -->
+    </div>
+  </div>
+  <script>
+    const container = document.getElementById('container');
+    const total = 12;
+    const raio = 300;
+    const imagens = [
+      'https://picsum.photos/id/1015/400/300',
+      'https://picsum.photos/id/1025/400/300',
+      'https://picsum.photos/id/1035/400/300',
+      'https://picsum.photos/id/1045/400/300',
+      'https://picsum.photos/id/1055/400/300',
+      'https://picsum.photos/id/1065/400/300',
+      'https://picsum.photos/id/1075/400/300',
+      'https://picsum.photos/id/1085/400/300',
+      'https://picsum.photos/id/1095/400/300',
+      'https://picsum.photos/id/1105/400/300',
+      'https://picsum.photos/id/1115/400/300',
+      'https://picsum.photos/id/1125/400/300'
+    ];
+
+    for (let i = 0; i < total; i++) {
+      const item = document.createElement('div');
+      item.className = 'item';
+      item.style.backgroundImage = `url(${imagens[i]})`;
+
+      const angulo = (360 / total) * i;
+      item.style.transform = `rotateY(${angulo}deg) translateZ(${raio}px)`;
+      container.appendChild(item);
+
+      item.addEventListener('click', () => {
+        container.style.animationPlayState = 'paused';
+      });
+    }
+
+    // Arrastar para acelerar
+    let startX;
+    let velocidade = 1;
+
+    document.addEventListener('mousedown', e => {
+      startX = e.clientX;
+      container.style.animationPlayState = 'paused';
+    });
+
+    document.addEventListener('mouseup', e => {
+      const delta = e.clientX - startX;
+      const duracao = Math.max(5, 20 - Math.abs(delta) / 10);
+      container.style.animation = `girar ${duracao}s linear infinite`;
+    });
+    
+  </script>
 </body>
 </html>
